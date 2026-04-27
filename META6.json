@@ -1,0 +1,19 @@
+{
+  "name": "SocialMedia::Agent",
+  "depends": [
+    "LLM::Functions",
+    "LLM::Prompts",
+    "LLM::RAG",
+    "Cro::HTTP::Client",
+    "JSON::Fast",
+    "Dotenv::Parser"
+  ],
+  "description": "AI agent for social media with local LLM",
+  "auth": "your:author",
+  "version": "0.1.0",
+  "provides": {
+    "Agent::Brain": "lib/Agent/Brain.rakumod",
+    "Agent::Tools": "lib/Agent/Tools.rakumod",
+    "Social::Twitter": "lib/Social/Twitter.rakumod"
+  }
+}

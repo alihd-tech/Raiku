@@ -1,0 +1,54 @@
+#!/usr/bin/env raku
+use lib $*PROGRAM.parent.add('lib');
+
+use Agent;
+use Dotenv::Parser;
+use JSON::Fast;
+
+sub USAGE {
+    say q:to/END/;
+    Usage: {$*PROGRAM.basename} [--once]
+
+    Options:
+      --once    Run one full cycle (fetch, reply, process queue) then exit
+      --help    Show this help
+    END
+    exit 0;
+}
+
+# Parse command line
+my $once = False;
+for @*ARGS {
+    when /'--once'/  { $once = True }
+    when /'--help'/  { USAGE }
+    default          { USAGE }
+}
+
+# Load environment
+my %env = Dotenv::Parser.load('.env');
+for %env.kv -> $k, $v { %*ENV{$k} = $v }
+
+# Optional: load config file if exists
+my $config = {};
+if 'resources/config/platforms.toml'.IO.e {
+    use Config::TOML;
+    $config = from-toml('resources/config/platforms.toml'.IO.slurp);
+}
+
+# Initialize agent
+my $agent = Agent.new(:%config, :%env);
+
+# Run
+if $once {
+    $agent.run-once;
+} else {
+    $agent.start;
+    # Wait for interrupt
+    react {
+        whenever signal(SIGINT) {
+            say "\nShutting down...";
+            $agent.stop;
+            exit 0;
+        }
+    }
+}

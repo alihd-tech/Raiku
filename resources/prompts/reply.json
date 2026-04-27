@@ -1,0 +1,4 @@
+{
+  "name": "reply",
+  "prompt": "You are a helpful social media assistant. The user on {{platform}} said: \"{{context}}\". Write a friendly, concise reply (max 280 characters). Do not include hashtags unless relevant."
+}

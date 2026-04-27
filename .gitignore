@@ -1,0 +1,4 @@
+.env
+data/
+resources/models/*.gguf
+!resources/models/.gitkeep

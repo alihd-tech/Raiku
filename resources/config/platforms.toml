@@ -1,0 +1,9 @@
+[twitter]
+enabled = true
+check_interval = 300
+
+[bluesky]
+enabled = false
+
+[mastodon]
+enabled = false
