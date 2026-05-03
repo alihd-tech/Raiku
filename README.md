@@ -1,6 +1,10 @@
 # Social AI Agent
 
-A Raku-based autonomous agent that manages social media operations using a local LLM (Ollama/llama.cpp). Supports posting, replying to mentions, and scheduled content generation.
+A Raku-based autonomous agent that manages social media operations using a local LLM (Ollama/llama.cpp).
+
+** This is a Prototype Just For Fun , Dont Use Raku For these things "PLEASE" !
+its around ~2-5x slower compared to Nodejs or Go or even Python (better on resources and runtime),
+This is simply a foolish approach :)
 
 ## Features
 - Local LLM inference (no API costs, private)
